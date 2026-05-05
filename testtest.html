@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Nigerian prince needs your help </title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+/* ---------- SLIDES ---------- */
+.slide {
+  position: absolute;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  color: white;
+  opacity: 0;
+  transform: translateX(100%) scale(0.95);
+  transition: all 0.7s ease;
+}
+
+.active {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+.exit {
+  transform: translateX(-100%) scale(0.95);
+  opacity: 0;
+}
+
+/* ---------- BACKGROUNDS ---------- */
+.slide0 { background: linear-gradient(135deg, #111, #333); }
+.slide1 { background: linear-gradient(135deg, #ff758c, #ff7eb3); }
+.slide2 { background: linear-gradient(135deg, #667eea, #764ba2); }
+.slide3 { background: linear-gradient(135deg, #43cea2, #185a9d); }
+.slide4 { background: linear-gradient(135deg, #f7971e, #ffd200); }
+.slide5 {
+  background: linear-gradient(135deg, #fc5c7d, #6a82fb);
+  background-size: 200% 200%;
+  animation: gradientShift 6s ease infinite;
+}
+
+/* ---------- BUTTONS ---------- */
+button {
+  margin: 10px;
+  padding: 14px 24px;
+  border-radius: 25px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  opacity: 0;
+}
+
+/* ---------- ANIMATIONS ---------- */
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.85) translateY(30px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.slide h2 {
+  animation: popIn 0.8s ease forwards;
+}
+
+.slide.active button {
+  animation: slideUp 0.6s ease forwards;
+}
+
+.slide.active button:nth-child(2) { animation-delay: 0.2s; }
+.slide.active button:nth-child(3) { animation-delay: 0.4s; }
+.slide.active button:nth-child(4) { animation-delay: 0.6s; }
+.slide.active button:nth-child(5) { animation-delay: 0.8s; }
+
+.summary {
+  background: rgba(0,0,0,0.4);
+  padding: 25px;
+  border-radius: 20px;
+  animation: reveal 1s ease forwards;
+}
+</style>
+</head>
+
+<body>
+
+<!-- OPENING SLIDE -->
+<div class="slide slide0 active">
+  <h2>Heyyy Raveena</h2>  
+  <h2>I probably stole this from<br>some other nerd on the internet 🤓</h2>
+  <h2>But I made this from scratch</h2>
+  <button onclick="next()">Let’s go</button>
+</div>
+
+<!-- SLIDE 1 -->
+<div class="slide slide1">
+  <h2>Pick your date 📅</h2>
+  <button onclick="choose('9 May')">9 May</button>
+  <button onclick="choose('10 May')">10 May</button>
+  <button onclick="choose('16 May')">16 May</button>
+  <button onclick="choose('22 May')">22 May</button>
+  <button onclick="choose('23 May')">23 May</button>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide slide2">
+  <h2>What’s the vibe? </h2>
+  <button onclick="choose('Something Fun')">Something Fun 🎡</button>
+  <button onclick="choose('Casual Dinner')">Casual Dinner 🍽️</button>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide slide3">
+  <h2>Cuisine of your choice 🍜</h2>
+  <button onclick="choose('Latin')">Latin </button>
+  <button onclick="choose('Italian')">Italian (idk about ravioli tho) </button>
+  <button onclick="choose('Japanese')">Japanese </button>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide slide4">
+  <h2>Dessert after? 🍰</h2>
+  <button onclick="choose('Yes to dessert')">Yes 😋</button>
+  <button onclick="choose('No dessert')">No (preferably dont choose this option) 🙂</button>
+</div>
+
+<!-- SLIDE 5 -->
+<div class="slide slide5">
+  <div class="summary">
+    <h2>✨ Your Date Plan ✨</h2>
+    <p id="result"></p>
+    <p><strong>Love the choices! </strong></p>
+    <p>Screenshot this and send it back to me<br>to make it official 😉</p>
+    <p>PS: Don't worry about parking or the logistics, I'll handle it</p>
+  </div>
+</div>
+
+<script>
+let current = 0;
+const slides = document.querySelectorAll(".slide");
+let choices = [];
+
+function next() {
+  slides[current].classList.remove("active");
+  slides[current].classList.add("exit");
+  current++;
+  slides[current].classList.add("active");
+}
+
+function choose(option) {
+  choices.push(option);
+
+  if (current === slides.length - 2) {
+    showSummary();
+  }
+
+  next();
+}
+
+function showSummary() {
+  document.getElementById("result").innerHTML = `
+    📅 <strong>Date:</strong> ${choices[0]}<br><br>
+    ✨ <strong>Vibe:</strong> ${choices[1]}<br><br>
+    🍜 <strong>Cuisine:</strong> ${choices[2]}<br><br>
+    🍰 <strong>Dessert:</strong> ${choices[3]}
+  `;
+}
+</script>
+
+</body>
+</html>
